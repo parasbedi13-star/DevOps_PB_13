@@ -1,0 +1,260 @@
+🚀 𝐓𝐞𝐫𝐫𝐚𝐟𝐨𝐫𝐦 𝐟𝐨𝐫_𝐞𝐚𝐜𝐡 — 𝐖𝐫𝐢𝐭𝐞 𝐋𝐞𝐬𝐬, 𝐂𝐫𝐞𝐚𝐭𝐞 𝐌𝐨𝐫𝐞 𝐈𝐧𝐟𝐫𝐚𝐬𝐭𝐫𝐮𝐜𝐭𝐮𝐫𝐞
+Instead of repeating the same resource block multiple times, Terraform gives you 𝐟𝐨𝐫_𝐞𝐚𝐜𝐡 to scale cleanly and dynamically.
+
+🔍 𝐖𝐡𝐚𝐭’𝐬 𝐡𝐚𝐩𝐩𝐞𝐧𝐢𝐧𝐠 𝐡𝐞𝐫𝐞?
+
+var.rg_name → list of resource group names (["rg1","rg2","rg3","rg4"])
+ toset() → converts list into a unique set (required for for_each)
+for_each → loops over each value and creates a separate resource
+each.key → current item in the loop (used as resource name)
+
+⚙️ 𝐂𝐨𝐝𝐞 𝐋𝐨𝐠𝐢𝐜 (𝐒𝐢𝐦𝐩𝐥𝐢𝐟𝐢𝐞𝐝)
+
+Input: Multiple RG names
+Loop: Terraform iterates automatically
+Output: Multiple Azure Resource Groups created
+
+🧠 𝐑𝐞𝐬𝐮𝐥𝐭 (𝐟𝐫𝐨𝐦 𝐬𝐭𝐚𝐭𝐞)
+
+
+azurerm_resource_group.uv["rg1"]
+azurerm_resource_group.uv["rg2"]
+azurerm_resource_group.uv["rg3"]
+azurerm_resource_group.uv["rg4"]
+...
+
+
+💡 𝐖𝐡𝐲 𝐭𝐡𝐢𝐬 𝐦𝐚𝐭𝐭𝐞𝐫𝐬
+
+No duplicate code
+Easy scaling (just update .tfvars)
+Cleaner, production-ready IaC
+
+🔑 𝐎𝐧𝐞-𝐥𝐢𝐧𝐞 𝐭𝐚𝐤𝐞𝐚𝐰𝐚𝐲:
+
+𝐟𝐨𝐫_𝐞𝐚𝐜𝐡 = 𝐎𝐧𝐞 𝐛𝐥𝐨𝐜𝐤 → 𝐌𝐮𝐥𝐭𝐢𝐩𝐥𝐞 𝐫𝐞𝐬𝐨𝐮𝐫𝐜𝐞𝐬 → 𝐁𝐞𝐭𝐭𝐞𝐫 𝐚𝐮𝐭𝐨𝐦𝐚𝐭𝐢𝐨𝐧
+
+Learn More
+#Terraform #DevOps #Azure #InfrastructureAsCode #CloudEngineeringAman GuptaAshish KumarDevOps Insiders 
+
+====================================================================================================================
+
+
+🔥 𝗔𝘃𝗼𝗶𝗱 𝗛𝗮𝗿𝗱𝗰𝗼𝗱𝗶𝗻𝗴 𝗶𝗻 𝗧𝗲𝗿𝗿𝗮𝗳𝗼𝗿𝗺 𝘂𝘀𝗶𝗻𝗴 𝗳𝗼𝗿_𝗲𝗮𝗰𝗵
+
+If you're still hardcoding values in your Terraform code… you're limiting scalability.
+
+💡 𝗖𝗼𝗿𝗲 𝗜𝗱𝗲𝗮:
+
+👉 Stop hardcoding
+👉 Start using variables + loops
+👉 That’s where real scalability begins
+
+🧠 𝗛𝗼𝘄 𝗧𝗲𝗿𝗿𝗮𝗳𝗼𝗿𝗺 𝗔𝗰𝘁𝘂𝗮𝗹𝗹𝘆 𝗪𝗼𝗿𝗸𝘀 (𝗣𝗿𝗮𝗰𝘁𝗶𝗰𝗮𝗹 𝗩𝗶𝗲𝘄):
+
+🔹 𝗦𝘁𝗲𝗽 𝟭: 𝗗𝗲𝗰𝗹𝗮𝗿𝗲 𝗩𝗮𝗿𝗶𝗮𝗯𝗹𝗲𝘀
+Define inputs like name, location, etc.
+
+🔹 𝗦𝘁𝗲𝗽 𝟮: 𝗨𝘀𝗲 𝗩𝗮𝗿𝗶𝗮𝗯𝗹𝗲𝘀
+Reference them inside resources → var.name
+
+🔹 𝗦𝘁𝗲𝗽 𝟯: 𝗔𝘀𝘀𝗶𝗴𝗻 𝗩𝗮𝗹𝘂𝗲𝘀
+Using CLI / .tfvars / default values
+
+⚙️ 𝗩𝗮𝗿𝗶𝗮𝗯𝗹𝗲 𝗧𝘆𝗽𝗲𝘀:
+
+1.string (Alphanumeric Value always double Qoutes "" ) .
+2.number (only number withou double Qoutes ) .
+3.boolean ( True / False ) .
+4.list ( Collection of same type of element list weitten in [] ) .
+5.map ( Mapping of Key & value map written in {} ).
+
+🔁 𝗥𝗲𝗮𝗹 𝗣𝗼𝘄𝗲𝗿 = 𝗟𝗼𝗼𝗽𝗶𝗻𝗴
+
+👉 count → basic repetition
+👉 for_each → smarter & flexible automation
+
+🚀 𝗚𝗮𝗺𝗲-𝗖𝗵𝗮𝗻𝗴𝗶𝗻𝗴 𝗜𝗻𝘀𝗶𝗴𝗵𝘁:
+
+✔️ for_each + list
+→ create multiple resources with the same pattern
+
+✔️ for_each + map
+→ create resources with different configurations (like locations)
+
+💻 𝗪𝗵𝗮𝘁 𝗜 𝗣𝗿𝗮𝗰𝘁𝗶𝗰𝗲𝗱:
+
+✔️ Created a single resource group using variables
+✔️ Switched to list + for_each
+✔️ Result → 3 resource groups created in one go ✅
+
+⚡ 𝗕𝗶𝗴 𝗥𝗲𝗮𝗹𝗶𝘇𝗮𝘁𝗶𝗼𝗻:
+Terraform is not about writing more code…
+👉 It’s about writing clean, reusable, and scalable code
+
+🎯 𝗙𝗶𝗻𝗮𝗹 𝗧𝗮𝗸𝗲𝗮𝘄𝗮𝘆:
+
+❌ 𝗛𝗮𝗿𝗱𝗰𝗼𝗱𝗶𝗻𝗴 = 𝗯𝗲𝗴𝗶𝗻𝗻𝗲𝗿 𝗺𝗶𝗻𝗱𝘀𝗲𝘁
+✅ 𝗩𝗮𝗿𝗶𝗮𝗯𝗹𝗲𝘀 + 𝗹𝗼𝗼𝗽𝘀 = 𝗿𝗲𝗮𝗹 𝗗𝗲𝘃𝗢𝗽𝘀 𝘁𝗵𝗶𝗻𝗸𝗶𝗻𝗴
+
+💬 What do you prefer in Terraform?
+count or for_each?
+
+DevOps Insiders
+#Azure #CloudComputing #DevOps #Terraform #AzureDevOps #LearningJourney #CloudArchitecture
+
+
+========================================================================================================================================
+
+
+
+
+
+Understanding 𝗳𝗼𝗿_𝗲𝗮𝗰𝗵, 𝘁𝗼𝘀𝗲𝘁(), and 𝗠𝗮𝗽 𝗩𝗮𝗿𝗶𝗮𝗯𝗹𝗲𝘀 in Terraform with Azure Resource Groups
+
+The attached Terraform examples demonstrate how to efficiently create multiple Azure Resource Groups using the powerful for_each meta-argument. These examples highlight two different approaches:
+
+𝗨𝘀𝗶𝗻𝗴 𝗮 𝗦𝗲𝘁/𝗟𝗶𝘀𝘁 𝘄𝗶𝘁𝗵 𝘁𝗼𝘀𝗲𝘁()
+𝗨𝘀𝗶𝗻𝗴 𝗮 𝗠𝗮𝗽 𝗩𝗮𝗿𝗶𝗮𝗯𝗹𝗲 𝘄𝗶𝘁𝗵 𝗞𝗲𝘆-𝗩𝗮𝗹𝘂𝗲 𝗣𝗮𝗶𝗿𝘀
+
+𝟭. 𝗖𝗿𝗲𝗮𝘁𝗶𝗻𝗴 𝗠𝘂𝗹𝘁𝗶𝗽𝗹𝗲 𝗥𝗲𝘀𝗼𝘂𝗿𝗰𝗲 𝗚𝗿𝗼𝘂𝗽𝘀 𝗨𝘀𝗶𝗻𝗴 𝘁𝗼𝘀𝗲𝘁()
+
+In the first example, a variable named rg_name contains a list of Resource Group names:
+
+variable "rg_name" {
+ default = ["rgD1", "rgD2", "rgD3", "rgD3"]
+}
+The Terraform configuration uses:
+
+for_each = toset(var.rg_name)
+
+𝗪𝗵𝗮𝘁 𝗶𝘀 𝘁𝗼𝘀𝗲𝘁()?
+𝘁𝗼𝘀𝗲𝘁() 𝗰𝗼𝗻𝘃𝗲𝗿𝘁𝘀 𝗮 𝗹𝗶𝘀𝘁 𝗶𝗻𝘁𝗼 𝗮 𝘀𝗲𝘁.
+
+A set:
+Removes duplicate values
+Stores only unique elements
+Is commonly used with for_each
+
+Since "rgD3" appears twice in the list, Terraform automatically removes the duplicate when converting the list to a set.
+
+Resulting set:
+
+["rgD1", "rgD2", "rgD3"]
+Resource Block
+resource "azurerm_resource_group" "resource_group" {
+ for_each = toset(var.rg_name)
+
+ name   = each.value
+ location = "West US"
+}
+Understanding each.value
+Inside a for_each loop:
+
+each.value represents the current item from the set
+Each iteration creates one Resource Group
+Terraform creates:
+
+𝗥𝗲𝘀𝗼𝘂𝗿𝗰𝗲 𝗚𝗿𝗼𝘂𝗽	𝗟𝗼𝗰𝗮𝘁𝗶𝗼𝗻
+rgD1	    West US
+rgD2	    West US
+rgD3	    West US
+
+Benefits of This Approach
+✔ Eliminates Duplicate Resources
+
+Using toset() ensures unique resource creation.
+✔ Reduces Repetitive Code
+
+Instead of writing multiple resource blocks manually, one block handles all resources dynamically.
+
+✔ Improves Scalability
+
+Adding more Resource Groups only requires updating the variable list.
+
+𝟮. 𝗖𝗿𝗲𝗮𝘁𝗶𝗻𝗴 𝗥𝗲𝘀𝗼𝘂𝗿𝗰𝗲 𝗚𝗿𝗼𝘂𝗽𝘀 𝗨𝘀𝗶𝗻𝗴 𝗮 𝗠𝗮𝗽 𝗩𝗮𝗿𝗶𝗮𝗯𝗹𝗲
+
+variable newmap {
+ default = {
+  "HPDrg" = "Central India"
+  "NNDrg" = "West India"
+  "EVNDrg" = "West US"
+ }
+}
+
+resource "azurerm_resource_group" "depots" {
+
+ for_each = var.newmap
+
+ name   = each.key
+ location = each.value
+}
+Understanding each.key and each.value
+
+When using a map:
+each.key	Resource Group Name
+each.value	 Location
+
+Terraform dynamically creates:
+
+𝗥𝗲𝘀𝗼𝘂𝗿𝗰𝗲 𝗚𝗿𝗼𝘂𝗽	𝗟𝗼𝗰𝗮𝘁𝗶𝗼𝗻
+HPDrg	Central India
+NNDrg	West India
+EVNDrg	West US
+
+The for_each meta-argument is widely used because it:
+Automates repetitive infrastructure tasks
+Makes Terraform code modular and reusable
+
+In enterprise cloud environments, organizations may need:
+
+Different Resource Groups for departments
+Different Azure regions for compliance
+Environment-based deployments (Dev, Test, Prod)
+
+Using for_each with maps makes such deployments easy and scalable.
+
+𝗗𝗲𝘃𝗥𝗚  → 𝗖𝗲𝗻𝘁𝗿𝗮𝗹 𝗜𝗻𝗱𝗶𝗮
+𝗧𝗲𝘀𝘁𝗥𝗚 → 𝗪𝗲𝘀𝘁 𝗜𝗻𝗱𝗶𝗮
+𝗣𝗿𝗼𝗱𝗥𝗚 → 𝗘𝗮𝘀𝘁 𝗨𝗦
+
+Terraform can create all these resources dynamically from a single configuration block. DevOps Insiders
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
